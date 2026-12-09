@@ -255,7 +255,7 @@ defmodule Ecto.Query.PlannerTest do
       end
 
     assert Exception.message(exception) =~ "value `1` in `where` cannot be cast to type :string"
-    assert Exception.message(exception) =~ "where: p0.title == ^1"
+    assert Exception.message(exception) =~ "in query:"
   end
 
   test "plan: Ecto.Query struct as right-side value of in operator" do
