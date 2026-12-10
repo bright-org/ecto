@@ -26,26 +26,11 @@ defmodule Ecto.QueryError do
   defexception [:message]
 
   def exception(opts) do
-    message = Keyword.fetch!(opts, :message)
-    query = Keyword.fetch!(opts, :query)
+    _query = Keyword.fetch!(opts, :query)
     hint = Keyword.get(opts, :hint)
 
-    message = """
-    #{message} in query:
-
-    #{Inspect.Ecto.Query.to_string(query)}
-    """
-
-    file = opts[:file]
-    line = opts[:line]
-
-    message =
-      if file && line do
-        relative = Path.relative_to_cwd(file)
-        Exception.format_file_line(relative, line) <> " " <> message
-      else
-        message
-      end
+    # Inspect.Ecto.Query and Path.relative_to_cwd are unavailable on AtomVM.
+    message = Keyword.fetch!(opts, :message) <> " in query:\n"
 
     message =
       if hint do
